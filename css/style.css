@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Estilos gerais */
+body {
+    background-color: #3b5998; /* Cor de fundo azul escura */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Cartão de configurações */
+.settings-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+}
+
+.card-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #4a90e2; /* Título azul */
+    margin-bottom: 30px;
+}
+
+/* Item de configuração (Wi-Fi, Bluetooth, etc.) */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.setting-item span {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Esconde o checkbox real */
+.setting-item input[type="checkbox"] {
+    display: none;
+}
+
+/* Estilo do toggle switch (o 'trilho' cinza) */
+.toggle-switch {
+    width: 60px;
+    height: 30px;
+    background-color: #ccc;
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* O 'círculo' dentro do switch */
+.toggle-switch::before {
+    content: '';
+    width: 26px;
+    height: 26px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Altera a cor do 'trilho' e move o círculo quando o checkbox é marcado */
+.setting-item input[type="checkbox"]:checked + .toggle-switch {
+    background-color: #4a90e2; /* Azul para estado ativado */
+}
+
+/* Move o círculo para a direita quando ativado */
+.setting-item input[type="checkbox"]:checked + .toggle-switch::before {
+    transform: translateX(30px);
+}
